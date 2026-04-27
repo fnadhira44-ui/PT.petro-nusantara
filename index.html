@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PT. Petro Nusantara - Eksplorasi Tambang Minyak Indonesia</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+            background: linear-gradient(135deg, #0c0c0c 0%, #1a1a2e 50%, #16213e 100%);
+            color: white;
+        }
+
+        /* Loading Screen */
+        .loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, #ff6b35, #f7931e, #ffd23f);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            animation: rotate 2s linear infinite;
+        }
+
+        .loader::after {
+            content: '';
+            width: 80px;
+            height: 80px;
+            border: 4px solid rgba(255,255,255,0.3);
+            border-top: 4px solid white;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Navbar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 50px;
+            background: rgba(0,0,0,0.9);
+            backdrop-filter: blur(20px);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 800;
+            background: linear-gradient(45deg, #ff6b35, #f7931e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 40px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background: linear-gradient(45deg, #ff6b35, #f7931e);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-links a {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(45deg, #ff6b35, #f7931e);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+
+        /* Hero Section dengan Background Gambar */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"><defs><pattern id="oilRig" x="0" y="0" width="400" height="400" patternUnits="userSpaceOnUse"><image href="https://images.unsplash.com/photo-1558618047-3c8c76bbb17e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" width="400" height="400" preserveAspectRatio="xMidYMid slice"/></pattern></defs><rect width="1200" height="800" fill="url(%23oilRig)"/><filter id="blur"><feGaussianBlur stdDeviation="2"/></filter><circle cx="200" cy="200" r="100" fill="%23ff6b35" opacity="0.3" filter="url(%23blur)"><animate attributeName="r" values="100;150;100" dur="3s" repeatCount="indefinite"/></circle></svg>');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><defs><radialGradient id="a" cx="50%" cy="50%"><stop offset="0%" stop-color="%23ff6b35"/><stop offset="100%" stop-color="transparent"/></radialGradient></defs><circle cx="200" cy="200" r="100" fill="url(%23a)" opacity="0.3"><animate attributeName="r" values="100;150;100" dur="3s" repeatCount="indefinite"/><animate attributeName="cy" values="200;180;200" dur="3s" repeatCount="indefinite"/></circle><circle cx="800" cy="800" r="120" fill="url(%23a)" opacity="0.4"><animate attributeName="r" values="120;170;120" dur="3s" repeatCount="indefinite"/><animate attributeName="cx" values="800;820;800" dur="3s" repeatCount="indefinite"/></circle></svg>');
+            animation: float 20s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+        }
+
+        .hero-content h1 {
+            font-size: 4.5rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, #ff6b35, #f7931e, #ffd23f);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: glow 2s ease-in-out infinite alternate;
+            text-shadow: 0 0 30px rgba(255,107,53,0.5);
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 20px #ff6b35; }
+            to { text-shadow: 0 0 30px #f7931e, 0 0 40px #ffd23f; }
+        }
+
+        .hero-content p {
+            font-size: 1.5rem;
+            margin-bottom: 40px;
+            opacity: 0.9;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 18px 50px;
+            background: linear-gradient(45deg, #ff6b35, #f7931e);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(255,107,53,0.4);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(255,107,53,0.6);
+        }
+
+        /* Sections */
+        section {
+            padding: 100px 0;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding-left: 50px;
+            padding-right: 50px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 80px;
+            background: linear-gradient(45deg, #ff6b35, #f7931e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Hero Image Cards */
+        .hero-images {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 60px;
+        }
+
+        .hero-image-card {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            height: 250px;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: end;
+            padding: 30px;
+            color: white;
+            transition: all 0.4s ease;
+        }
+
+        .hero-image-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 20px 40px rgba(255,107,53,0.4);
+        }
+
+        .hero-image-card h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            z-index: 2;
+            position: relative;
+        }
+
+        .hero-image-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.8));
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-bottom: 80px;
+        }
+
+        .stat-card {
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(20px);
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .stat-card:hover::before {
+            left: 100%;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(255,107,53,0.3);
+        }
+
+        .stat-icon {
+            font-size: 4rem;
+            background: linear-gradient(45deg, #ff6b35, #f7931e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(45deg, #ff6b35, #f7931e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 15px;
+        }
+
+        /* Map Section */
+        #map {
+            height: 500px;
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            margin-bottom: 40px;
+        }
+
+        /* Problems Grid */
+        .problems-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .problem-card {
+            background: rgba(255,107,53,0.1);
+            border: 1px solid rgba(255,107,53,0.3);
+            padding: 30px;
+            border-radius: 15px;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .problem-card:hover {
+            background: rgba(255,107,53,0.2);
+            transform: translateY(-5px);
+        }
+
+        /* Image Gallery Section */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+            margin-top: 60px;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            height: 300px;
+            background-size: cover;
+            background-position: center;
+            cursor: pointer;
+            transition: all 0.4s ease;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.03);
+            box-shadow: 0 25px 50px rgba(255,107,53,0.4);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.9));
+            color: white;
+            padding: 30px 25px 25px;
+            transform: translateY(100%);
+            transition: all 0.4s ease;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            transform: translateY(0);
+        }
+
+        /* Floating Animations */
+        .floating {
+            animation: floating 6s ease-in-out infinite;
+        }
+
+        @keyframes floating {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            
+            section {
+                padding-left: 20px;
+                padding-right: 20px;
+            }
+            
+            .hero-image-card {
+                height: 200px;
+                padding: 20px;
+            }
+        }
+
+        /* Scroll animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loader" id="loader"></div>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">PT. PETRO NUSANTARA</div>
+            <ul class="nav-links">
+                <li><a href="#home">Beranda</a></li>
+                <li><a href="#stats">Statistik</a></li>
+                <li><a href="#location">Lokasi</a></li>
+                <li><a href="#gallery">Galeri</a></li>
+                <li><a href="#problems">Masalah</a></li>
+            </ul>
+            <div class="social-links">
+                <a href="https://wa.me/6281367765844" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                <a href="https://www.instagram.com/frhndhira?igsh=aWpvYWZ5eHMwenJz" target="_blank"><i class="fab fa-instagram"></i></a>
+                <a href="https://www.tiktok.com/@bsgaleydb?_r=1&_t=ZS-95bjU56DYTk" target="_blank"><i class="fab fa-tiktok"></i></a>
+            </div>
+        </div>
+    </nav>
+
+   <!-- Hero Section -->
+<section id="home" class="hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-content fade-in">
+        <h1>SELAMAT DATANG DI DUNIA MINYAK</h1>
+        <p>Eksplorasi Tambang Minyak PT. Petro Nusantara - Masa Depan Energi Indonesia</p>
+        <a href="#stats" class="cta-button">Jelajahi Sekarang</a>
+    </div>
+</section>
+
+    <!-- Stats Section dengan Icon -->
+    <section id="stats">
+        <h2 class="section-title fade-in">STATISTIK LENGKAP</h2>
+        <div class="stats-grid">
+            <div class="stat-card fade-in">
+                <i class="fas fa-oil-can stat-icon"></i>
+                <div class="stat-number" data-target="1.2 Miliar">0</div>
+                <h3>Barrel Total Cadangan</h3>
+                <p>Total minyak mentah tersedia di wilayah operasi</p>
+            </div>
+                        <div class="stat-card fade-in">
+                <i class="fas fa-drill-rig stat-icon"></i>
+                <div class="stat-number" data-target="850 Juta">0</div>
+                <h3>Barrel Dieksplorasi</h3>
+                <p>Sudah berhasil diekstraksi hingga saat ini</p>
+            </div>
+            <div class="stat-card fade-in">
+                <i class="fas fa-tint stat-icon"></i>
+                <div class="stat-number" data-target="350 Juta">0</div>
+                <h3>Barrel Tersisa</h3>
+                <p>Cadangan minyak yang masih bisa dieksploitasi</p>
+            </div>
+            <div class="stat-card fade-in">
+                <i class="fas fa-coins stat-icon"></i>
+                <div class="stat-number" data-target="Rp 45 Triliun">Rp 0</div>
+                <h3>Total Keuntungan</h3>
+                <p>Pendapatan bersih 5 tahun terakhir</p>
+            </div>
+            <div class="stat-card fade-in">
+                <i class="fas fa-chart-line stat-icon"></i>
+                <div class="stat-number" data-target="Rp 12 Triliun">Rp 0</div>
+                <h3>Total Kerugian</h3>
+                <p>Biaya operasional dan kerusakan lingkungan</p>
+            </div>
+        </div>
+
+        <!-- Hero Images Section -->
+        <div class="hero-images">
+            <div class="hero-image-card fade-in" style="background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://i.pinimg.com/1200x/3e/dc/e7/3edce7229bf3b0fac618b8624684f1d9.jpg');">
+                <h3>Platform Laut Natuna</h3>
+            </div>
+            <div class="hero-image-card fade-in" style="background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://i.pinimg.com/736x/b8/f8/dd/b8f8dd8af4b77028a8d81eebd983c56b.jpg');">
+                <h3>Rig Pengeboran Cepu</h3>
+            </div>
+            <div class="hero-image-card fade-in" style="background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://i.pinimg.com/736x/10/ef/50/10ef50e2666efea4723b7c94fb8e0720.jpg');">
+                <h3>Tanker Minyak</h3>
+            </div>
+        </div>
+    </section>
+
+    <!-- Location Section -->
+    <section id="location">
+        <h2 class="section-title fade-in">LOKASI PERTAMBANGAN</h2>
+        <div style="text-align: center; margin-bottom: 40px;">
+            <p style="font-size: 1.2rem; max-width: 800px; margin: 0 auto;">
+                PT. Petro Nusantara beroperasi di <strong>Laut Natuna Utara, Kepulauan Riau</strong> 
+                dan <strong>Blok Cepu, Jawa Tengah - Jawa Timur</strong>
+            </p>
+        </div>
+        <div id="map"></div>
+        <div style="text-align: center; margin-top: 20px;">
+            <p><strong>📍 Koordinat Utama:</strong> 4.5°N 108.5°E (Natuna) | 7.0°S 111.5°E (Cepu)</p>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery">
+        <h2 class="section-title fade-in">GALERI OPERASI</h2>
+        <div class="gallery-grid">
+            <div class="gallery-item fade-in" style="background-image: url('https://i.pinimg.com/1200x/3e/dc/e7/3edce7229bf3b0fac618b8624684f1d9.jpg');">
+                <div class="gallery-overlay">
+                    <h3>Platform Laut Natuna</h3>
+                    <p>Operasi 24/7 di kedalaman 150 meter</p>
+                </div>
+            </div>
+            <div class="gallery-item fade-in" style="background-image: url('https://i.pinimg.com/1200x/0b/5d/35/0b5d35c40464cb0c9bf9db55be87e729.jpg');">
+                <div class="gallery-overlay">
+                    <h3>Blok Cepu Onshore</h3>
+                    <p>Produksi 200.000 BOPD</p>
+                </div>
+            </div>
+            <div class="gallery-item fade-in" style="background-image: url('https://i.pinimg.com/1200x/00/65/1e/00651ea0a8b10700f8feadc4b0a03d16.jpg');">
+                <div class="gallery-overlay">
+                    <h3>Tanker Ekspor</h3>
+                    <p>350.000 Barrel per pengiriman</p>
+                </div>
+            </div>
+            <div class="gallery-item fade-in" style="background-image: url('https://i.pinimg.com/1200x/da/17/c9/da17c961519bb6468e1fc00a502d047f.jpg');">
+                <div class="gallery-overlay">
+                    <h3>Seismic Survey</h3>
+                    <p>Teknologi 4D untuk eksplorasi</p>
+                </div>
+            </div>
+            <div class="gallery-item fade-in" style="background-image: url('https://i.pinimg.com/736x/c9/20/2f/c9202f17dbfdd2f34e5481b7160e5a88.jpg');">
+                <div class="gallery-overlay">
+                    <h3>FPSO Unit</h3>
+                    <p>Floating Production Storage Offloading</p>
+                </div>
+            </div>
+            <div class="gallery-item fade-in" style="background-image: url('https://i.pinimg.com/736x/0f/9f/bf/0f9fbf8baebe4e5c7fe2486978c93d5d.jpg');">
+                <div class="gallery-overlay">
+                    <h3>Enhanced Oil Recovery</h3>
+                    <p>Teknologi EOR meningkatkan produksi 30%</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Export Section -->
+    <section style="background: rgba(0,0,0,0.3); padding: 80px 0;">
+        <div style="max-width: 1200px; margin: 0 auto; padding: 0 50px;">
+            <h2 class="section-title fade-in">EKspor MINYAK MENTAH</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; text-align: center;">
+                <div class="stat-card fade-in floating">
+                    <i class="fas fa-ship" style="font-size: 3rem; color: #ff6b35; margin-bottom: 20px;"></i>
+                    <h3>Singapura (35%)</h3>
+                    <p>Refinery terbesar Asia Tenggara</p>
+                </div>
+                <div class="stat-card fade-in floating">
+                    <i class="fas fa-industry" style="font-size: 3rem; color: #f7931e; margin-bottom: 20px;"></i>
+                    <h3>Cina (25%)</h3>
+                    <p>Industri manufaktur terbesar dunia</p>
+                </div>
+                <div class="stat-card fade-in floating">
+                    <i class="fas fa-car" style="font-size: 3rem; color: #ffd23f; margin-bottom: 20px;"></i>
+                    <h3>Jepang (20%)</h3>
+                    <p>Industri otomotif premium</p>
+                </div>
+                <div class="stat-card fade-in floating">
+                    <i class="fas fa-cogs" style="font-size: 3rem; color: #ff6b35; margin-bottom: 20px;"></i>
+                    <h3>Korea Selatan (15%)</h3>
+                    <p>Shipbuilding & Petrochemical</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problems Section -->
+    <section id="problems">
+        <h2 class="section-title fade-in">MASALAH PERTAMBANGAN MINYAK</h2>
+        <div class="problems-grid">
+            <div class="problem-card fade-in">
+                <i class="fas fa-exclamation-triangle" style="font-size: 2.5rem; color: #ff6b35; margin-bottom: 20px;"></i>
+                <h3>Pencemaran Lingkungan</h3>
+                <p>Tumpahan minyak, air limbah beracun, dan emisi gas rumah kaca yang merusak ekosistem laut dan darat.</p>
+            </div>
+            <div class="problem-card fade-in">
+                <i class="fas fa-radiation" style="font-size: 2.5rem; color: #f7931e; margin-bottom: 20px;"></i>
+                <h3>Risiko Kesehatan</h3>
+                <p>Paparan bahan kimia berbahaya menyebabkan kanker, gangguan pernapasan, dan penyakit kronis pada pekerja.</p>
+            </div>
+            <div class="problem-card fade-in">
+                <i class="fas fa-dollar-sign" style="font-size: 2.5rem; color: #ffd23f; margin-bottom: 20px;"></i>
+                <h3>Biaya Tinggi</h3>
+                <p>Investasi miliaran dolar untuk teknologi ekstraksi dan remediasi lingkungan.</p>
+            </div>
+            <div class="problem-card fade-in">
+                <i class="fas fa-users" style="font-size: 2.5rem; color: #ff6b35; margin-bottom: 20px;"></i>
+                <h3>Konflik Sosial</h3>
+                <p>Perselisihan lahan dengan masyarakat lokal dan isu hak asasi manusia.</p>
+            </div>
+            <div class="problem-card fade-in">
+                <i class="fas fa-chart-line" style="font-size: 2.5rem; color: #f7931e; margin-bottom: 20px;"></i>
+                <h3>Fluktuasi Harga</h3>
+                <p>Harga minyak dunia yang tidak stabil mempengaruhi profitabilitas.</p>
+            </div>
+            <div class="problem-card fade-in">
+                <i class="fas fa-globe" style="font-size: 2.5rem; color: #ffd23f; margin-bottom: 20px;"></i>
+                <h3>Transisi Energi</h3>
+                <p>Tekanan global untuk beralih ke energi terbarukan mengurangi permintaan minyak.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Knowledge Section -->
+    <section id="knowledge" style="background: rgba(0,0,0,0.4);">
+        <h2 class="section-title fade-in">YANG PERLU DIKETAHUI TENTANG PERTAMBANGAN MINYAK</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 40px;">
+            <div class="stat-card fade-in">
+                <h3><i class="fas fa-search" style="color: #ff6b35;"></i> Definisi Eksplorasi</h3>
+                <p>Proses pencarian, pengeboran, dan ekstraksi minyak bumi dari formasi geologi bawah tanah menggunakan teknologi seismik 3D/4D.</p>
+            </div>
+            <div class="stat-card fade-in">
+                <h3><i class="fas fa-cogs" style="color: #f7931e;"></i> Teknologi Utama</h3>
+                <p>Seismic survey, drilling rig, FPSO (Floating Production Storage Offloading), Enhanced Oil Recovery (EOR).</p>
+            </div>
+            <div class="stat-card fade-in">
+                <h3><i class="fas fa-chart-bar" style="color: #ffd23f;"></i> Proses Produksi</h3>
+                <p>Explorasi → Appraisal → Development → Production → Decommissioning (50+ tahun siklus hidup).</p>
+            </div>
+            <div class="stat-card fade-in">
+                <h3><i class="fas fa-leaf" style="color: #ff6b35;"></i> Dampak Lingkungan</h3>
+                <p>CO2 emissions (30% global), habitat destruction, water contamination, biodiversity loss.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer style="background: rgba(0,0,0,0.8); padding: 60px 0 30px; text-align: center;">
+        <div style="max-width: 1200px; margin: 0 auto; padding: 0 50px;">
+            <div class="logo" style="font-size: 2rem; margin-bottom: 30px;">PT. PETRO NUSANTARA</div>
+            <p style="margin-bottom: 30px; opacity: 0.8;">Masa Depan Energi Indonesia | Bertanggung Jawab & Berkelanjutan</p>
+            
+            <!-- Contact Form -->
+            <div style="background: rgba(255,255,255,0.1); padding: 30px; border-radius: 15px; margin-bottom: 30px; backdrop-filter: blur(10px);">
+                <h3 style="color: white; margin-bottom: 20px; font-size: 1.3rem;">Ada Pertanyaan?</h3>
+                <form id="contactForm" style="display: flex; flex-direction: column; gap: 15px; max-width: 500px; margin: 0 auto;">
+                    <input type="text" id="userName" placeholder="Nama Lengkap *" required 
+                           style="padding: 12px 15px; border: none; border-radius: 8px; background: rgba(255,255,255,0.9); font-size: 1rem;">
+                    
+                    <input type="email" id="userEmail" placeholder="Email *" required 
+                           style="padding: 12px 15px; border: none; border-radius: 8px; background: rgba(255,255,255,0.9); font-size: 1rem;">
+                    
+                    <textarea id="userQuestion" placeholder="Pertanyaan Anda *" rows="4" required 
+                              style="padding: 12px 15px; border: none; border-radius: 8px; background: rgba(255,255,255,0.9); font-size: 1rem; resize: vertical;"></textarea>
+                    
+                    <button type="submit" id="sendWhatsApp" style="
+                        padding: 15px 30px; 
+                        background: #25D366; 
+                        color: white; 
+                        border: none; 
+                        border-radius: 8px; 
+                        font-size: 1.1rem; 
+                        font-weight: bold; 
+                        cursor: pointer; 
+                        transition: all 0.3s ease;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        gap: 10px;
+                        margin: 0 auto;
+                    ">
+                        <i class="fab fa-whatsapp"></i>
+                        Kirim via WhatsApp
+                    </button>
+                </form>
+            </div>
+
+            <!-- Social Links -->
+            <div class="social-links" style="justify-content: center; margin-bottom: 30px;">
+                <a href="https://wa.me/6281367765844?text=Saya%20ingin%20bertanya%20tentang%20pertambangan%20minyak" target="_blank" style="margin: 0 15px; color: #25D366; font-size: 1.2rem;">
+                    <i class="fab fa-whatsapp"></i>
+                </a>
+                <a href="https://www.instagram.com/frhndhira?igsh=aWpvYWZ5eHMwenJz" target="_blank" style="margin: 0 15px; color: #E4405F; font-size: 1.2rem;">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                <a href="https://www.tiktok.com/@bsgaleydb?_r=1&_t=ZS-95bjU56DYTk" target="_blank" style="margin: 0 15px; color: #FF0050; font-size: 1.2rem;">
+                    <i class="fab fa-tiktok"></i>
+                </a>
+            </div>
+            
+            <p style="opacity: 0.6; font-size: 0.9rem;">© 2024 PT. Petro Nusantara. All rights reserved. Made with ❤️ for educational purpose.</p>
+        </div>
+    </footer>
+
+    <!-- Leaflet CSS & JS for Interactive Map -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <!-- JavaScript -->
+    <script>
+        // Loading Screen
+               // Loading Screen
+        window.addEventListener('load', function() {
+            document.getElementById('loader').style.display = 'none';
+        });
+
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 100) {
+                navbar.style.background = 'rgba(0,0,0,0.95)';
+                navbar.style.padding = '15px 50px';
+            } else {
+                navbar.style.background = 'rgba(0,0,0,0.9)';
+                navbar.style.padding = '20px 50px';
+            }
+        });
+
+        // Smooth Scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Scroll Animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Interactive Map with Leaflet
+        let map;
+        function initMap() {
+            map = L.map('map').setView([-0.5, 110.0], 6);
+
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '© OpenStreetMap contributors'
+            }).addTo(map);
+
+            // Custom icons
+            const oilIcon = L.divIcon({
+                html: '<i class="fas fa-oil-can" style="font-size: 24px; color: #ff6b35;"></i>',
+                iconSize: [30, 30],
+                className: 'custom-marker'
+            });
+
+            // Natuna Oil Field
+            const natunaMarker = L.marker([4.5, 108.5], {icon: oilIcon}).addTo(map)
+                .bindPopup(`
+                    <div style="text-align: center; font-family: Arial;">
+                        <b>🛢️ Laut Natuna Utara</b><br>
+                        <i class="fas fa-map-marker-alt"></i> 4.5°N 108.5°E<br>
+                        Cadangan: 800 Juta Barrel<br>
+                        Produksi: 150.000 BOPD
+                    </div>
+                `);
+
+            // Cepu Block
+            const cepuMarker = L.marker([-7.0, 111.5], {icon: oilIcon}).addTo(map)
+                .bindPopup(`
+                    <div style="text-align: center; font-family: Arial;">
+                        <b>🏭 Blok Cepu</b><br>
+                        <i class="fas fa-map-marker-alt"></i> 7.0°S 111.5°E<br>
+                        Cadangan: 400 Juta Barrel<br>
+                        Produksi: 200.000 BOPD
+                    </div>
+                `);
+
+            // Animation on map markers
+            natunaMarker.on('click', function() {
+                this.openPopup();
+                map.setView([4.5, 108.5], 10);
+            });
+
+            cepuMarker.on('click', function() {
+                this.openPopup();
+                map.setView([-7.0, 111.5], 12);
+            });
+        }
+
+        // Initialize map when section is visible
+        const mapObserver = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && !map) {
+                    setTimeout(initMap, 300);
+                }
+            });
+        });
+
+        mapObserver.observe(document.getElementById('location'));
+
+        // Counter Animation for Stats
+        function animateCounters() {
+            const counters = document.querySelectorAll('.stat-number[data-target]');
+            counters.forEach(counter => {
+                const targetText = counter.getAttribute('data-target');
+                const target = parseNumber(targetText);
+                if (counter.dataset.animated) return;
+                
+                let start = 0;
+                const duration = 2000;
+                const startTime = performance.now();
+
+                function updateCounter(currentTime) {
+                    const elapsed = currentTime - startTime;
+                    const progress = Math.min(elapsed / duration, 1);
+                    
+                    start = target * progress;
+                    counter.textContent = formatNumber(start) + (targetText.includes('Rp') ? '' : '');
+                    
+                    if (progress < 1) {
+                        requestAnimationFrame(updateCounter);
+                    } else {
+                        counter.textContent = targetText;
+                        counter.dataset.animated = 'true';
+                    }
+                }
+                requestAnimationFrame(updateCounter);
+            });
+        }
+
+        function parseNumber(str) {
+            return parseFloat(str.replace(/[^\d.]/g, ''));
+        }
+
+        function formatNumber(num) {
+            if (num >= 1000000000) {
+                return (num / 1000000000).toFixed(1) + ' Miliar';
+            } else if (num >= 1000000) {
+                return (num / 1000000).toFixed(0) + ' Juta';
+            } else {
+                return Math.floor(num).toLocaleString();
+            }
+        }
+
+        // Trigger counter animation when stats section is visible
+        const statsObserver = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateCounters();
+                    statsObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.3 });
+
+        statsObserver.observe(document.getElementById('stats'));
+
+        // Parallax Effect
+        window.addEventListener('scroll', function() {
+            const scrolled = window.pageYOffset;
+            const hero = document.querySelector('.hero');
+            if (hero) {
+                hero.style.transform = `translateY(${scrolled * 0.3}px)`;
+            }
+        });
+
+        // WhatsApp Form
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('userName').value;
+            const email = document.getElementById('userEmail').value;
+            const question = document.getElementById('userQuestion').value;
+            
+            if (!name || !email || !question) {
+                alert('Mohon lengkapi semua field yang wajib diisi!');
+                return;
+            }
+            
+            const message = `Halo Admin PT. Petro Nusantara!%0A%0A` +
+                          `Nama: ${name}%0A` +
+                          `Email: ${email}%0A%0A` +
+                          `Pertanyaan:%0A${question}%0A%0A` +
+                          `Terima kasih!`;
+            
+            const whatsappNumber = '6281367765844';
+            const whatsappURL = `https://wa.me/${621367765844}?text=${message}`;
+            
+            window.open(whatsappURL, '_blank');
+            this.reset();
+        });
+
+        // Gallery Image Lightbox Effect
+        document.querySelectorAll('.gallery-item').forEach(item => {
+            item.addEventListener('click', function() {
+                const imgSrc = this.style.backgroundImage.slice(5, -2);
+                const img = document.createElement('img');
+                img.src = imgSrc;
+                img.style.maxWidth = '90vw';
+                img.style.maxHeight = '90vh';
+                img.style.borderRadius = '15px';
+                img.style.boxShadow = '0 25px 50px rgba(0,0,0,0.8)';
+                
+                const lightbox = document.createElement('div');
+                lightbox.style.cssText = `
+                    position: fixed;
+                    top: 0;
+                    left: 0;
+                    width: 100vw;
+                    height: 100vh;
+                    background: rgba(0,0,0,0.95);
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                    z-index: 10000;
+                    cursor: pointer;
+                `;
+                
+                lightbox.appendChild(img);
+                document.body.appendChild(lightbox);
+                
+                lightbox.addEventListener('click', function() {
+                    document.body.removeChild(lightbox);
+                });
+            });
+        });
+
+        console.log('PT. Petro Nusantara Website Loaded Successfully! 🚀');
+    </script>
+</body>
+</html>
